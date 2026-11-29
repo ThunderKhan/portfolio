@@ -26,12 +26,13 @@ export const highlightsData: Highlight[] = [
   },
   {
     "id": "osci-2026",
-    "title": "Selected contributor — Open Source Connect India 2026",
+    "title": "Rank #9 — Open Source Connect India 2026 (960 points)",
     "badge": "Open source",
-    "image": "",
-    "imageWidth": 0,
-    "imageHeight": 0,
-    "link": "/open-source"
+    "image": "/certificates/community/osci-2026-top-10.jpg",
+    "imageWidth": 800,
+    "imageHeight": 800,
+    "imageFit": "contain",
+    "link": "/certificates/community/osci-2026-top-10.jpg"
   },
   {
     "id": "nasa-arset",
