@@ -171,3 +171,12 @@ test("armor begins moving before the quote enters and preserves ridge arrival", 
   assert.ok(art.includes("observer.observe(closing)") && art.includes("observer.observe(footer)"));
   assert.ok(art.includes("nearby.size > 0"));
 });
+
+
+test("OSCI milestone displays the complete leaderboard without cropping", () => {
+  const item = highlightsData.find(item => item.id === "osci-2026");
+  assert.match(item.title, /Rank #9.*960 points/);
+  assert.equal(item.image, "/certificates/community/osci-2026-top-10.jpg");
+  assert.equal(item.imageFit, "contain");
+  assert.equal(item.link, item.image);
+});

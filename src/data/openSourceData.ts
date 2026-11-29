@@ -4,6 +4,7 @@ export type OpenSourceEntry = {
   title: string;
   summary: string;
   description: string;
+  logo?: string;
   links: { label: string; href: string; status: ContributionStatus; detail?: string }[];
   evidence?: { label: string; href: string }[];
 };
@@ -165,11 +166,20 @@ export const openSourceWork: OpenSourceEntry[] = [
   },
   {
     "id": "osci",
-    "summary": "Community contributor",
+    "summary": "Top 10 contributor · Rank #9 · 960 points",
     "title": "Open Source Connect India 2026",
-    "description": "Selected as a contributor.",
+    "description": "Recognized by Open Source Connect India among its top 10 contributors for the 2026 program, placing ninth with 960 points in the published leaderboard.",
+    "logo": "/community/osci-logo.jpg",
     "links": [],
     "evidence": [
+      {
+        "label": "Official announcement",
+        "href": "https://lnkd.in/p/gSTFX5KR"
+      },
+      {
+        "label": "View top 10 leaderboard",
+        "href": "/certificates/community/osci-2026-top-10.jpg"
+      },
       {
         "label": "View contributor badge",
         "href": "/certificates/community/osci-2026.png"
@@ -204,7 +214,7 @@ export const openSourceWork: OpenSourceEntry[] = [
   }
 ];
 
-export const featuredContributionIds = ["corsair","runtime-conditions","hamr"] as const;
+export const featuredContributionIds = ["corsair","runtime-conditions","hamr","osci"] as const;
 
 export const featuredOpenSourceWork = featuredContributionIds.map((id) => {
   const entry = openSourceWork.find((item) => item.id === id);

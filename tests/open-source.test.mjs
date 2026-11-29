@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { openSourceWork, featuredOpenSourceWork, contributionTotals, contributionVerifiedDate } from "../src/data/openSourceData.ts";
 
-test("homepage shows the three selected repositories in priority order", () => {
-  assert.deepEqual(featuredOpenSourceWork.map((item) => item.id), ["corsair", "runtime-conditions", "hamr"]);
+test("homepage shows the selected repositories and community recognition in priority order", () => {
+  assert.deepEqual(featuredOpenSourceWork.map((item) => item.id), ["corsair", "runtime-conditions", "hamr", "osci"]);
   assert.ok(featuredOpenSourceWork.every((item) => openSourceWork.includes(item)));
 });
 
@@ -34,4 +34,17 @@ test("curated contributions retain individual evidence context and distinguish u
   assert.ok(links.every(link => link.detail?.length > 0));
   assert.equal(links.find(link => link.href.endsWith("/cli/pull/89")).status, "Open");
   assert.equal(links.find(link => link.href.endsWith("/CLI11/pull/1439")).status, "Closed");
+});
+
+
+test("OSCI recognition retains rank, points, evidence and separate contribution totals", () => {
+  const entry = openSourceWork.find(item => item.id === "osci");
+  assert.match(entry.summary, /Top 10 contributor · Rank #9 · 960 points/);
+  assert.equal(entry.logo, "/community/osci-logo.jpg");
+  assert.equal(entry.links.length, 0);
+  assert.deepEqual(entry.evidence.map(item => item.href), [
+    "https://lnkd.in/p/gSTFX5KR",
+    "/certificates/community/osci-2026-top-10.jpg",
+    "/certificates/community/osci-2026.png",
+  ]);
 });
