@@ -40,7 +40,7 @@ test("curated contributions retain individual evidence context and distinguish u
 test("OSCI recognition retains rank, points, evidence and separate contribution totals", () => {
   const entry = openSourceWork.find(item => item.id === "osci");
   assert.match(entry.summary, /Top 10 contributor · Rank #9 · 960 points/);
-  assert.equal(entry.logo, "/community/osci-logo.png");
+  assert.equal(entry.logo, "/community/osci-logo.jpg");
   assert.equal(entry.links.length, 0);
   assert.deepEqual(entry.evidence.map(item => item.href), [
     "https://lnkd.in/p/gSTFX5KR",

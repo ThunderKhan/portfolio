@@ -169,7 +169,7 @@ export const openSourceWork: OpenSourceEntry[] = [
     "summary": "Top 10 contributor · Rank #9 · 960 points",
     "title": "Open Source Connect India 2026",
     "description": "Recognized by Open Source Connect India among its top 10 contributors for the 2026 program, placing ninth with 960 points in the published leaderboard.",
-    "logo": "/community/osci-logo.png",
+    "logo": "/community/osci-logo.jpg",
     "links": [],
     "evidence": [
       {
