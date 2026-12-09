@@ -58,6 +58,7 @@ export interface Project {
   highlights?: string[];
   caseStudy?: string;
   evidence?: { label: string; href: string }[];
+  coverage?: { label: string; href: string }[];
   statusDetail?: string;
   tech: TechItem[];
   github: string;
@@ -514,5 +515,49 @@ export const projectsData: Project[] = [
     ],
     "github": "https://github.com/ThunderKhan/tab-jumper",
     "hasPin": false
+  },
+  {
+    "slug": "meowfolio",
+    "title": "Meowfolio",
+    "status": "prototype",
+    "statusDetail": "Hacktoberfest Open-Source AI Challenge · Touch Grass",
+    "imageTitle": "Meowfolio project preview",
+    "description": "A private, browser-based scrapbook for neighborhood cats, with local computer vision and human-confirmed identity.",
+    "problem": "Recurring encounters with outdoor cats can be difficult to remember without a private, organized record.",
+    "highlights": [
+      "Runs YOLOS-tiny detection and DINOv2-small embedding extraction in a Web Worker using Transformers.js and WebAssembly.",
+      "Stores photos and sightings in IndexedDB, with local backup and restore and no photo-upload server.",
+      "Disabled automatic identity suggestions after a held-out evaluation exposed a false positive; users confirm cat identities manually."
+    ],
+    "tech": [
+      "react",
+      "ts",
+      "tailwind",
+      {
+        "label": "Vite"
+      },
+      {
+        "label": "Transformers.js"
+      },
+      {
+        "label": "WebAssembly"
+      },
+      {
+        "label": "IndexedDB"
+      }
+    ],
+    "github": "https://github.com/ThunderKhan/meowfolio",
+    "live": "https://mymeowfolio.vercel.app",
+    "hasPin": false,
+    "coverage": [
+      {
+        "label": "TechBloat",
+        "href": "https://www.techbloat.com/meowfolio-explained-a-private-local-ai-scrapbook-for-neighborhood-cats.html"
+      },
+      {
+        "label": "RottenWiFi",
+        "href": "https://rottenwifi.com/meowfolio-how-to-track-outdoor-cats-locally-in-your-browser/"
+      }
+    ]
   }
 ];
