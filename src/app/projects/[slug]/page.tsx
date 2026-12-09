@@ -234,6 +234,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {project.evidence?.length ? (
           <div className="mt-5 flex flex-wrap gap-2">{project.evidence.map((evidence) => <CertificateLink key={evidence.href} {...evidence} />)}</div>
         ) : null}
+        {project.coverage?.length ? (
+          <section className="mt-6">
+            <h2 className="mb-2 mark-section-title text-zinc-900 dark:text-zinc-50">External coverage</h2>
+            <ul className="space-y-1">
+              {project.coverage.map((article) => (
+                <li key={article.href}>
+                  <a href={article.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center text-[13px] mark-reactor-text underline underline-offset-4">{article.label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {project.caseStudy && (
           <a href={project.caseStudy} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-fit items-center gap-1.5 text-[13px] font-medium text-zinc-700 underline-offset-4 hover:underline dark:text-zinc-200">
             Read the full technical article
